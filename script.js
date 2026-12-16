@@ -94,18 +94,11 @@ function el(tag, cls, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-// A tabela original só cita Primavera. Revisar após a resposta da Prefeitura.
-function avisoVillage(entry, target) {
-  if (entry.raw === 'Primavera') {
-    target.append(el('small', 'pending', 'Dias do Primavera. A Prefeitura ainda não confirmou o mesmo roteiro para o Village.'));
-  }
-}
 function card(entry, i) {
   const node = el('article', 'result-card');
   const top = el('div', 'card-top');
   top.append(el('span', `route-tag r${entry.rota}`, `ROTEIRO ${entry.rota}`), el('span', 'card-index', String(i + 1).padStart(2, '0')));
   node.append(top, el('h3', '', entry.nome), el('div', 'card-type', entry.tipo));
-  avisoVillage(entry, node);
   const week = el('div', 'week');
   week.setAttribute('aria-label', 'Dias de coleta');
   dias.forEach((d, index) => {
@@ -120,7 +113,7 @@ function card(entry, i) {
   const dot = el('span', 'dot');
   dot.setAttribute('aria-hidden', 'true');
   const text = el('span');
-  text.append(el('b', '', entry.raw === 'Primavera' ? 'Previsão para o Primavera: ' : 'Previsão: '), document.createTextNode(nextPickup(entry)));
+  text.append(el('b', '', 'Previsão: '), document.createTextNode(nextPickup(entry)));
   next.append(dot, text);
   node.append(next);
   return node;
@@ -145,7 +138,6 @@ function table(entries) {
     const row = el('tr');
     const name = el('th', '', entry.nome);
     name.scope = 'row';
-    avisoVillage(entry, name);
     row.append(name, el('td', '', String(entry.rota)));
     dias.forEach((d, i) => {
       const active = entry.dias.includes(i);

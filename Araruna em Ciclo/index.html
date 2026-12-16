@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173e32"><meta name="description" content="Consulte os dias de coleta seletiva em Araruna, Paraná. Projeto acadêmico de inclusão digital.">
+<title>Araruna em Ciclo — Consulte a coleta seletiva</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body id="inicio">
+<a class="skip" href="#search">Pular para a busca</a>
+<header class="wrap">
+  <a class="brand" href="#inicio"><img src="assets/brasao.webp" alt="Brasão de Araruna" width="49" height="50">Araruna <span>em Ciclo</span></a>
+  <nav><a href="#consulta">Consultar coleta</a><a href="#orientacoes">Como descartar</a><a href="#sobre">Sobre o projeto</a></nav>
+  <span class="tag">Projeto acadêmico</span>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap intro">
+    <div class="copy">
+      <strong class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg> ARARUNA, PR</strong>
+      <h1>Quando passa a<br><span>coleta seletiva?</span></h1>
+      <p>Consulte os dias de coleta no seu bairro, distrito ou ponto de referência.</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 680 400" class="land">
+        <defs>
+          <g id="tree"><ellipse rx="23" ry="57" cy="-59" fill="#52ae7c"/><path d="M0 0v-88m0 42 13-19M0-60l-11-13" stroke="#126453" stroke-width="4" fill="none"/></g>
+          <path id="cloud" d="M0 0a20 20 0 0 1 24-20 31 31 0 0 1 59 6A17 17 0 0 1 105 0Z" fill="white"/>
+        </defs>
+        <circle cx="428" cy="180" r="144" fill="#ffdc76"/>
+        <use href="#cloud" x="143" y="94"/><use href="#cloud" x="530" y="121"/>
+        <path d="M260 46q11-5 19 7 5-14 18-15m9 40q8-5 15 3 3-10 12-11" stroke="#195043" stroke-width="3" fill="none"/>
+        <path d="M0 305Q184 75 420 260Q520 130 680 194V366H0" fill="#b3dfa3"/>
+        <path d="M0 270Q190 191 290 290Q548 186 680 260V366H0" fill="#80ca92"/>
+        <use href="#tree" x="73" y="305"/><use href="#tree" transform="translate(30 313) scale(.68)"/>
+        <use href="#tree" transform="translate(604 306) scale(1.47)"/><use href="#tree" x="649" y="312"/>
+        <path d="M0 320Q258 283 680 311V400H0" fill="#65b988"/>
+        <path d="M0 331Q386 305 680 325V400H0" fill="#456e65"/>
+        <path d="M0 371L680 357" stroke="white" stroke-width="4" stroke-dasharray="48 30"/>
+        <ellipse cx="337" cy="341" rx="256" ry="16" fill="#153f38" opacity=".65"/>
+      </svg>
+      <img src="assets/caminhao.webp" alt="">
+    </div>
+  </div>
+</section>
+<section class="wrap" id="consulta" aria-label="Consulta de coleta">
+  <form role="search">
+    <label for="search">Onde você mora?</label>
+    <div class="field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="search" autocomplete="off" placeholder="Ex.: Centro, São Geraldo">
+      <button type="button" id="clear" hidden aria-label="Limpar busca">×</button>
+      <button class="primary">Consultar <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="filters"><b>Filtrar por dia</b><div id="day-buttons" role="group" aria-label="Dia da semana"></div></div>
+  </form>
+  <noscript>Ative o JavaScript para consultar os dias.</noscript>
+  <div class="results-bar" tabindex="-1">
+    <h2 id="result-count" role="status"></h2>
+    <div class="view-switch">
+      <button id="cards-view" aria-pressed="true">▦ Cartões</button>
+      <button id="table-view" aria-pressed="false">☰ Tabela</button>
+    </div>
+  </div>
+  <p class="note">Previsão semanal sem horários. Confirme feriados e mudanças de roteiro com a Prefeitura.</p>
+  <div id="results"></div>
+  <button id="show-more" hidden>Ver todos os locais ↓</button>
+</section>
+<section id="orientacoes">
+  <div class="wrap">
+    <h2>Como preparar os recicláveis</h2>
+    <div class="tips">
+      <article><h3>01 · Separe</h3>Deixe papel, plástico, vidro e metal separados dos resíduos orgânicos e rejeitos.</article>
+      <article><h3>02 · Embale</h3>Proteja objetos cortantes em uma embalagem rígida e identifique o conteúdo para quem faz a coleta.</article>
+      <article><h3>03 · Confira o dia</h3>Consulte o roteiro antes de colocar os sacos na rua. Assim, eles ficam menos tempo expostos aos animais.</article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap" id="sobre">
+  <h2>Sobre o projeto</h2>
+  <p>Araruna em Ciclo é um projeto independente de Jhonatan Fernandes Santana, do curso de Análise e Desenvolvimento de Sistemas da UNINTER. A proposta é facilitar o acesso dos moradores aos dias de coleta e reduzir o acúmulo de resíduos nas ruas.</p>
+  <details><summary>Fonte dos dados e título acadêmico</summary>
+    <p>Desenvolvimento de um site informativo para auxiliar os moradores de Araruna na consulta dos dias de coleta de lixo nos bairros do município.</p>
+    <p>A relação de coleta seletiva da Prefeitura de Araruna consta na página 5 da Atividade Extensionista I. Ela apresenta dois roteiros, sem data de vigência, horários ou exceções. A previsão considera o dia da semana em Araruna. Não há acompanhamento em tempo real.</p>
+  </details>
+  <p>Este site não é um canal oficial da Prefeitura. Imagem do caminhão ilustrativa.</p>
+  <a href="#inicio">Voltar ao início ↑</a>
+</footer>
+</body>
+</html>

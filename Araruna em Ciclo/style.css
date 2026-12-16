@@ -1,0 +1,124 @@
+:root {
+  --ink: #113e37;
+  --green: #007955;
+  --muted: #516961;
+  --line: #d6e4dd;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:14px}
+body {margin:0;color:var(--ink);font:16px/1.5 Arial, sans-serif;background:#f7faf8}
+a,button,input {color:inherit;font:inherit}
+button,summary {cursor:pointer;font-weight:bold}
+button {border:1px solid var(--line);border-radius:10px;padding:9px 16px;background:white;font-size:14px;min-height:44px}
+button:hover {background:#e6f6ef}
+button[aria-pressed=true],.primary {background:var(--green);border-color:var(--green);color:white}
+.primary:hover {background:var(--ink)}
+:focus-visible {outline:3px solid #2469cf;outline-offset:3px}
+[hidden] {display:none!important}
+.wrap {width:min(1120px,92%);margin:auto}
+.skip {position:absolute;top:-90px;background:white;padding:10px;z-index:2}
+.skip:focus {top:5px}
+header,nav,.brand,.place,.field,.filters,.results-bar,#day-buttons,.view-switch {display:flex;align-items:center}
+header,.results-bar {justify-content:space-between;gap:12px}
+header {min-height:84px;background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax)}
+header a {text-decoration:none;font-weight:bold}
+.brand {font-size:23px;letter-spacing:-1px}
+.brand img {margin-right:12px}
+.brand span {color:var(--green);margin-left:5px}
+nav {gap:28px;font-size:15px}
+nav a:hover {text-decoration:underline}
+.tag,.route-tag {background:#dcf5e8;color:#086445;font-size:13px;font-weight:bold;padding:6px 12px;border-radius:30px}
+.hero {background:linear-gradient(115deg,#ebf9ee,#c5efec);overflow:hidden}
+.intro {display:grid;grid-template-columns:46% 54%;align-items:center;padding:16px 0 64px}
+.copy {padding:32px 0}
+.place {gap:6px;color:var(--green);font-size:13px;letter-spacing:2px}
+.place svg,.field svg {width:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+h1 {font-size:clamp(40px,5.2vw,66px);line-height:1.02;letter-spacing:-.06em;margin:15px 0}
+h1 span {color:var(--green)}
+.copy p {font-size:19px;margin:0;max-width:420px;color:#34584d}
+.scene {position:relative;align-self:end;mask-image:linear-gradient(90deg,transparent,#000 8% 94%,transparent)}
+.land {width:100%;display:block}
+.scene img {
+  position:absolute;width:80%;bottom:10%;left:10%;
+  /* Recorte visual do fundo quadriculado. O WebP permanece intacto. */
+  clip-path:polygon(3.3% 43%,3.2% 35%,4.6% 24%,8.3% 21%,9% 18%,11% 16%,19% 12%,30% 8%,32% 6%,36% 6%,39% 9%,59% 12%,83% 14%,87% 16%,94% 34%,96% 43%,97% 49%,95.5% 52%,96% 68%,95.5% 77%,88% 77%,86% 87%,84% 90%,78% 90%,74% 87%,72% 80%,70% 81%,68% 83%,62% 83%,55% 86%,54% 89%,52% 95%,49% 99%,45% 99%,41% 97%,38% 90%,24% 89%,22% 95%,19% 97%,14% 95%,10% 88%,4% 87%,4% 72%,6% 70%,4% 65%,4% 54%,5% 52%,5% 45%);
+}
+#consulta {position:relative;margin-top:-68px;padding-bottom:52px}
+form {background:white;border:1px solid var(--line);border-radius:22px;padding:25px 30px;box-shadow:0 10px 28px #133e3210}
+label,h2 {font-size:24px;letter-spacing:-.8px;font-weight:bold;margin:0}
+.field {position:relative;margin:12px 0 20px;gap:12px}
+.field svg {position:absolute;left:16px;color:var(--muted)}
+input {width:100%;min-width:0;padding:15px 45px 15px 49px;border:1px solid #99b4ab;border-radius:10px;background:#fcfefd;font-size:17px}
+input::-webkit-search-cancel-button {display:none}
+#clear {position:absolute;right:188px;border:none;background:none;font-size:24px;padding:0 12px}
+.primary {flex:none;width:172px;font-size:17px;height:58px}
+.primary span {margin-left:8px;font-size:21px}
+.filters {gap:18px;font-size:15px}
+#day-buttons {gap:8px}
+#day-buttons button {border-radius:30px}
+.results-bar {margin-top:32px}
+.view-switch {gap:5px}
+.note,.card-type,.next,footer p {color:var(--muted)}
+.note {margin:5px 0 18px;font-size:15px}
+#results,.tips {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.result-card,.table-wrap,.empty {background:white;border:1px solid var(--line);border-radius:16px;padding:20px}
+.result-card {display:flex;flex-direction:column}
+.r2 {background:#e3efff;color:#235080}
+.card-index {display:none}
+h3 {font-size:22px;margin:14px 0 2px;letter-spacing:-.6px;line-height:1.15}
+.card-type {margin-bottom:16px;font-size:14px}
+.week {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:auto}
+.day {display:grid;text-align:center;padding:7px 0;background:#f0f4f2;border-radius:6px;font-size:13px}
+.active,.yes {background:#d3f5e3;color:#006344;font-weight:bold}
+.next {font-size:15px;margin:16px 0 0}
+#show-more,.empty button {display:block;margin:22px auto 0}
+.empty,.table-wrap {grid-column:1/-1;text-align:center}
+.table-wrap {overflow:auto;padding:0}
+table {border-collapse:collapse;width:100%;min-width:650px}
+caption {font-weight:bold;padding:12px}
+td,th {padding:10px;border-top:1px solid var(--line)}
+th:first-child {text-align:left;position:sticky;left:0;background:white}
+#orientacoes {background:var(--ink);color:white}
+#orientacoes .wrap, footer.wrap {padding-block:42px}
+.tips {gap:32px;margin-top:12px}
+.tips h3 {color:#b6edb1;margin-bottom:10px}
+footer p {max-width:850px}
+@media(max-width:960px){
+  nav {gap:14px}
+  .tag {display:none}
+  #results {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters {flex-wrap:wrap;gap:8px}
+  #day-buttons button {padding-inline:12px}
+  .copy p {font-size:17px}
+}
+@media(max-width:740px){
+  header {min-height:68px}
+  .brand {font-size:20px}
+  .brand img {width:38px;height:auto;margin-right:6px}
+  nav {display:none}
+  .tag {display:block;font-size:11px;padding:5px 7px}
+  .intro {display:block;text-align:center;padding:0 0 44px}
+  .copy {padding:24px 0 0}
+  .place {justify-content:center;font-size:12px}
+  h1 {font-size:clamp(36px,10.8vw,53px);margin:10px 0}
+  .copy p {margin:auto;font-size:16px}
+  .scene {max-width:340px;margin:auto}
+  #consulta {margin-top:-49px}
+  form {padding:16px}
+  label,h2 {font-size:21px}
+  .field {display:block;margin:8px 0 14px}
+  .field svg {top:17px;left:10px}
+  input {padding-inline:38px;font-size:16px}
+  #clear {right:0;top:5px}
+  .primary {width:100%;height:47px;margin-top:9px}
+  #day-buttons {display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:5px}
+  #day-buttons button {padding:5px}
+  .results-bar {flex-wrap:wrap;margin-top:24px}
+  .note {margin-top:10px}
+  #results,.tips {grid-template-columns:1fr}
+  .tips {gap:10px}
+  .result-card {padding:14px}
+  .day {font-size:12px}
+  th:first-child {max-width:125px}
+}
+@media(max-width:365px){.tag {max-width:85px;text-align:center}.brand {font-size:17px}}

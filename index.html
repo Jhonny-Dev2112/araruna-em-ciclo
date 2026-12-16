@@ -10,13 +10,13 @@
 <header class="wrap">
   <a class="brand" href="#inicio"><img src="assets/brasao.webp" alt="Brasão de Araruna" width="49" height="50">Araruna <span>em Ciclo</span></a>
   <nav><a href="#consulta">Consultar coleta</a><a href="#orientacoes">Como descartar</a><a href="#sobre">Sobre o projeto</a></nav>
-  <span class="tag">Projeto acadêmico</span>
+  <a class="rate-link" href="#avaliar">★ Avaliar site</a>
 </header>
 <main>
 <section class="hero">
   <div class="wrap intro">
     <div class="copy">
-      <strong class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg> ARARUNA, PR</strong>
+      <strong class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg> ARARUNA, PR · PROJETO ACADÊMICO</strong>
       <h1>Quando passa a<br><span>coleta seletiva?</span></h1>
       <p>Consulte os dias de coleta no seu bairro, distrito ou ponto de referência.</p>
     </div>
@@ -38,7 +38,7 @@
         <path d="M0 371L680 357" stroke="white" stroke-width="4" stroke-dasharray="48 30"/>
         <ellipse cx="337" cy="341" rx="256" ry="16" fill="#153f38" opacity=".65"/>
       </svg>
-      <img src="assets/caminhao.webp" alt="">
+      <img src="assets/caminhao.png" alt="">
     </div>
   </div>
 </section>
@@ -75,7 +75,36 @@
     </div>
   </div>
 </section>
+<section id="avaliar" class="wrap" aria-labelledby="titulo-avaliar">
+  <div>
+    <h2 id="titulo-avaliar">Como foi usar o site?</h2>
+    <p>Sua opinião ajuda a melhorar a consulta para quem mora em Araruna.</p>
+    <p class="note">Avalie o site, não o serviço de coleta. Uma estrela significa “muito ruim” e cinco, “excelente”.</p>
+  </div>
+  <form id="feedback" autocomplete="off">
+    <div class="person">
+      <label>Primeiro nome (opcional)
+        <input name="nome" maxlength="45" placeholder="Seu nome">
+      </label>
+      <label>Bairro ou distrito
+        <select name="local" id="bairro" required>
+          <option value="">Selecione</option>
+        </select>
+      </label>
+    </div>
+    <div id="criterios"></div>
+    <label>O que funcionou bem? O que mudaria?
+      <textarea name="mensagem" maxlength="600" rows="3" placeholder="Comentário opcional. Evite incluir endereço, telefone ou outros dados pessoais."></textarea>
+    </label>
+    <p id="aviso" class="note"></p>
+    <label id="permissao" hidden><input type="checkbox" name="autorizacao" value="Sim"> Concordo com o envio para uso no trabalho acadêmico.</label>
+    <button type="submit" id="enviar" disabled>Preparar avaliação</button>
+    <p role="status" id="retorno"></p>
+    <textarea id="resumo" aria-label="Texto da avaliação para copiar" rows="9" readonly hidden></textarea>
+  </form>
+</section>
 </main>
+<script src="avaliacao.js" defer></script>
 <footer class="wrap" id="sobre">
   <h2>Sobre o projeto</h2>
   <p>Araruna em Ciclo é um projeto independente de Jhonatan Fernandes Santana, do curso de Análise e Desenvolvimento de Sistemas da UNINTER. A proposta é facilitar o acesso dos moradores aos dias de coleta e reduzir o acúmulo de resíduos nas ruas.</p>

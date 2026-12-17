@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173e32"><meta name="description" content="Consulte os dias de coleta seletiva em Araruna, Paraná. Projeto acadêmico de inclusão digital.">
-<title>Araruna em Ciclo — Consulte a coleta seletiva</title><link rel="stylesheet" href="style.css?v=2"><script src="script.js" defer></script>
+<title>Araruna em Ciclo — Consulte a coleta seletiva</title><link rel="stylesheet" href="style.css?v=3"><script src="script.js" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#search">Pular para a busca</a>
@@ -76,35 +76,60 @@
   </div>
 </section>
 <section id="avaliar" class="wrap" aria-labelledby="titulo-avaliar">
-  <div>
+  <div class="review-intro">
     <h2 id="titulo-avaliar">Como foi usar o site?</h2>
-    <p>Sua opinião ajuda a melhorar a consulta para quem mora em Araruna.</p>
-    <p class="note">Avalie o site, não o serviço de coleta. Uma estrela significa “muito ruim” e cinco, “excelente”.</p>
-  </div>
-  <form id="feedback" autocomplete="off">
-    <div class="person">
-      <label>Primeiro nome (opcional)
-        <input name="nome" maxlength="45" placeholder="Seu nome">
-      </label>
-      <label>Bairro ou distrito
-        <select name="local" id="bairro" required>
-          <option value="">Selecione</option>
-        </select>
-      </label>
+    <p>Encontrou o dia da coleta? Conte como foi fazer a consulta no Araruna em Ciclo.</p>
+    <div id="painel-notas" hidden>
+      <strong id="media"></strong>
+      <div id="total"></div>
+      <div id="barras"></div>
+      <a href="#opinioes">Ler avaliações ↓</a>
     </div>
-    <div id="criterios"></div>
-    <label>O que funcionou bem? O que mudaria?
-      <textarea name="mensagem" maxlength="600" rows="3" placeholder="Comentário opcional. Evite incluir endereço, telefone ou outros dados pessoais."></textarea>
-    </label>
-    <p id="aviso" class="note"></p>
-    <label id="permissao" hidden><input type="checkbox" name="autorizacao" value="Sim"> Concordo com o envio para uso no trabalho acadêmico.</label>
-    <button type="submit" id="enviar" disabled>Preparar avaliação</button>
-    <p role="status" id="retorno"></p>
-    <textarea id="resumo" aria-label="Texto da avaliação para copiar" rows="9" readonly hidden></textarea>
-  </form>
+  </div>
+  <div>
+    <p id="modo-avaliacao" hidden></p>
+    <form id="feedback" autocomplete="off" method="post" hidden>
+      <div class="person">
+        <label>Primeiro nome (opcional)
+          <input name="nome" maxlength="35" placeholder="Nome ou apelido">
+        </label>
+        <label>Bairro ou distrito
+          <select name="local" id="bairro" required>
+            <option value="">Selecione</option>
+          </select>
+        </label>
+      </div>
+      <p class="note">Dê de 1 a 5 estrelas para cada item. Uma estrela significa “muito ruim” e cinco, “excelente”.</p>
+      <div id="criterios"></div>
+      <label>Diga o que você achou do site.
+        <textarea name="mensagem" maxlength="600" rows="3" placeholder="Escreva aqui, se quiser. Evite incluir telefone ou endereço."></textarea>
+      </label>
+      <fieldset id="atendeu">
+        <legend>Ele te atendeu?</legend>
+        <div>
+          <label><input type="radio" name="atendeu" value="Sim" required> Sim</label>
+          <label><input type="radio" name="atendeu" value="Em parte"> Em parte</label>
+          <label><input type="radio" name="atendeu" value="Não"> Não</label>
+        </div>
+      </fieldset>
+      <label id="permissao"><input type="checkbox" name="autorizacao" required> Autorizo a exibição pública do nome e bairro informados, das notas e das respostas, e o uso da avaliação no trabalho acadêmico.</label>
+      <button type="submit" id="enviar">Publicar avaliação</button>
+      <p role="status" id="retorno"></p>
+    </form>
+  </div>
+</section>
+<section id="opinioes" class="wrap" aria-labelledby="titulo-opinioes" hidden>
+  <div class="review-heading">
+    <h2 id="titulo-opinioes" tabindex="-1">Avaliações da comunidade</h2>
+    <button id="atualizar" type="button">Atualizar</button>
+  </div>
+  <p id="estado-lista" role="status"></p>
+  <div id="lista-avaliacoes"></div>
+  <button type="button" id="mais-avaliacoes" hidden>Ver mais avaliações</button>
 </section>
 </main>
-<script src="avaliacao.js" defer></script>
+<script src="config.js" defer></script>
+<script src="avaliacao.js?v=3" defer></script>
 <footer class="wrap" id="sobre">
   <h2>Sobre o projeto</h2>
   <p>Araruna em Ciclo é um projeto independente de Jhonatan Fernandes Santana, do curso de Análise e Desenvolvimento de Sistemas da UNINTER. A proposta é facilitar o acesso dos moradores aos dias de coleta e reduzir o acúmulo de resíduos nas ruas.</p>

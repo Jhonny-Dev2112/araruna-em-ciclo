@@ -1,9 +1,8 @@
-// Cole entre as aspas apenas o código público do formulário do Formspree.
-const FORM_ID = '';
-
+'use strict';
+(() => {
 const feedback = $('feedback');
 const enviar = $('enviar');
-const online = /^[a-zA-Z0-9_-]+$/.test(FORM_ID);
+
 const criterios = ['Interatividade', 'Facilidade de uso', 'Visual do site'];
 const bairros = locais.filter(item => item.tipo !== 'Ponto de referência')
   .flatMap(item => item.raw === 'Primavera' ? ['Jardim Primavera', 'Jardim Village'] : [item.nome])
@@ -41,52 +40,217 @@ function pintar(grupo, nota) {
   });
 }
 
-$('aviso').textContent = online
-  ? 'As respostas serão enviadas pelo Formspree a Jhonatan Fernandes Santana para avaliar o projeto da UNINTER. Elas não serão exibidas no site. O nome é opcional.'
-  : 'O envio online ainda não está ativo. Você pode preparar o texto e copiá-lo para enviar ao autor. Nada é enviado automaticamente.';
-$('permissao').hidden = !online;
-feedback.elements.autorizacao.required = online;
-enviar.disabled = false;
-enviar.textContent = online ? 'Enviar avaliação' : 'Preparar avaliação';
+const {url = '', chavePublicavel = ''} = window.ARARUNA || {};
+const servidor = url.trim().replace(/\/+$/, '');
+const conectado = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(servidor)
+  && chavePublicavel.startsWith('sb_publishable_');
+const teste = !conectado && !url && !chavePublicavel &&
+  (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname));
+const aviso = $('modo-avaliacao');
+if (!conectado && !teste) {
+  aviso.hidden = false;
+  aviso.textContent = 'As avaliações estão temporariamente indisponíveis. A consulta dos dias de coleta continua funcionando.';
+  return;
+}
 
-feedback.addEventListener('input', () => {
-  $('resumo').hidden = true;
-  $('resumo').value = '';
-  $('retorno').textContent = '';
-});
+const armazenamento = 'araruna.avaliacoes.teste.v1';
+const campos = ['interatividade', 'facilidade', 'visual'];
+const formatar = valor => Number(valor).toFixed(1).replace('.', ',');
+const data = new Intl.DateTimeFormat('pt-BR', {dateStyle:'medium', timeZone:'America/Sao_Paulo'});
+let limite = 6;
+let consulta = 0;
+let buscando = false;
+let ultimoEnvio = '';
+let ultimoId = '';
+feedback.hidden = false;
+$('opinioes').hidden = false;
+if (teste) {
+  aviso.hidden = false;
+  aviso.textContent = 'Prévia local • Só você vê os testes salvos neste navegador.';
+  $('titulo-opinioes').textContent = 'Avaliações de teste';
+  enviar.textContent = 'Testar avaliação';
+  $('permissao').hidden = true;
+  feedback.elements.autorizacao.required = false;
+}
 
-feedback.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (enviar.disabled) return;
-  const dados = new FormData(feedback);
-  const status = $('retorno');
-  if (!online) {
-    $('resumo').value = ['Araruna em Ciclo', 'Nome: ' + (dados.get('nome').trim() || 'Anônimo'),
-      'Local: ' + dados.get('local'), ...criterios.map(c => c + ': ' + dados.get(c) + '/5'),
-      'Comentário: ' + (dados.get('mensagem').trim() || 'Sem comentário')].join('\n');
-    $('resumo').hidden = false;
-    $('resumo').select();
-    status.textContent = 'Copie o texto abaixo e envie ao autor. A avaliação ainda não foi enviada.';
-    return;
-  }
+function lerTestes() {
+  return JSON.parse(localStorage.getItem(armazenamento) || '[]');
+}
+
+async function api(caminho, registro) {
   const controle = new AbortController();
-  const prazo = setTimeout(() => controle.abort(), 20000);
-  enviar.disabled = true;
-  status.textContent = 'Enviando…';
-  feedback.querySelectorAll('input, textarea, select').forEach(c => c.disabled = true);
+  const prazo = setTimeout(() => controle.abort(), 15000);
   try {
-    const resposta = await fetch('https://formspree.io/f/' + FORM_ID, {
-      method: 'POST', body: dados, headers: { Accept: 'application/json' }, signal: controle.signal
+    const resposta = await fetch(servidor + '/rest/v1/' + caminho, {
+      method: registro ? 'POST' : 'GET',
+      headers: { apikey: chavePublicavel, ...(registro ? {
+        'Content-Type':'application/json', Prefer:'return=minimal'
+      } : {}) },
+      body: registro ? JSON.stringify(registro) : undefined,
+      cache:'no-store', signal:controle.signal
     });
-    if (!resposta.ok) throw new Error('Falha no envio');
-    feedback.reset();
-    feedback.querySelectorAll('.stars').forEach(grupo => pintar(grupo, 0));
-    status.textContent = 'Obrigado! Sua avaliação foi enviada.';
-  } catch {
-    status.textContent = 'Não foi possível confirmar o envio. Confira a conexão e tente novamente.';
+    if (!resposta.ok) throw new Error('Resposta ' + resposta.status);
+    if (!registro) return await resposta.json();
   } finally {
     clearTimeout(prazo);
-    feedback.querySelectorAll('input, textarea, select').forEach(c => c.disabled = false);
-    enviar.disabled = false;
+  }
+}
+
+function resumoLocal(itens) {
+  const resumo = {total:itens.length};
+  for (const campo of campos) {
+    resumo[campo] = itens.reduce((s, item) => s + item[campo], 0) / (itens.length || 1);
+  }
+  return resumo;
+}
+
+function painel(resumo) {
+  const n = Number(resumo.total);
+  $('painel-notas').hidden = !n;
+  if (!n) return;
+  const media = campos.reduce((s, c) => s + Number(resumo[c]), 0) / 3;
+  $('media').textContent = formatar(media) + ' / 5';
+  $('total').textContent = n === 1 ? '1 avaliação' : n + ' avaliações';
+  $('barras').replaceChildren();
+  campos.forEach((campo, i) => {
+    const linha = el('div', 'linha-nota');
+    const barra = el('progress');
+    barra.max = 5;
+    barra.value = Number(resumo[campo]);
+    barra.setAttribute('aria-label', criterios[i]);
+    linha.append(el('span', '', criterios[i]), barra, el('b', '', formatar(resumo[campo])));
+    $('barras').append(linha);
+  });
+}
+
+function cartao(item) {
+  // Todo texto enviado por moradores é inserido como texto simples.
+  const artigo = el('article', 'opiniao');
+  const nome = item.nome || 'Anônimo';
+  const topo = el('div', 'autor');
+  const avatar = el('span', 'inicial', Array.from(nome)[0].toUpperCase());
+  avatar.setAttribute('aria-hidden', 'true');
+  const pessoa = el('div');
+  pessoa.append(el('h3', '', nome));
+  const bairro = item.local === 'Prefiro não informar' ? '' : item.local + ' · ';
+  pessoa.append(el('small','',bairro + data.format(new Date(item.criado_em))));
+  topo.append(avatar, pessoa);
+  const media = campos.reduce((s, c) => s + item[c], 0) / 3;
+  const nota = el('div','nota-publica');
+  nota.append(el('strong','', '★ ' + formatar(media) + ' / 5'), el('span','', 'Atendeu? ' + item.atendeu));
+  artigo.append(topo, nota);
+  if (item.mensagem) artigo.append(el('p','comentario',item.mensagem));
+  const detalhes = el('details');
+  detalhes.append(el('summary','','Ver notas'));
+  campos.forEach((campo, i) => detalhes.append(el('div','',criterios[i] + ' · ' + item[campo] + '/5')));
+  artigo.append(detalhes);
+  return artigo;
+}
+
+let assinatura = '';
+async function atualizar() {
+  const ordem = ++consulta;
+  buscando = true;
+  const lista = $('lista-avaliacoes');
+  const status = $('estado-lista');
+  try {
+    let itens, resumo;
+    if (teste) {
+      itens = lerTestes();
+      resumo = resumoLocal(itens);
+      itens = itens.slice(0, limite);
+    } else {
+      const [pagina, totais] = await Promise.all([
+        api('avaliacoes?select=id,nome,local,interatividade,facilidade,visual,atendeu,mensagem,criado_em&order=criado_em.desc,id.desc&limit=' + limite),
+        api('resumo_avaliacoes?select=*')
+      ]);
+      itens = pagina;
+      resumo = totais[0];
+    }
+    if (ordem !== consulta) return;
+    const atual = JSON.stringify([itens, resumo]);
+    if (assinatura !== atual) {
+      const abertos = new Set(Array.from(lista.children)
+        .filter(no => no.querySelector('details').open).map(no => no.dataset.id));
+      const cards = itens.map(item => {
+        const no = cartao(item);
+        no.dataset.id = item.id;
+        no.querySelector('details').open = abertos.has(item.id);
+        return no;
+      });
+      painel(resumo);
+      lista.replaceChildren(...cards);
+      assinatura = atual;
+    }
+    status.textContent = itens.length ? '' : 'Ainda não há avaliações. A primeira pode ser a sua!';
+    $('mais-avaliacoes').hidden = itens.length >= Number(resumo.total) || itens.length < limite;
+  } catch {
+    if (ordem === consulta) status.textContent = 'Não foi possível atualizar as avaliações. Tente novamente em Atualizar.';
+  } finally {
+    if (ordem === consulta) buscando = false;
+  }
+}
+
+feedback.addEventListener('input', () => { $('retorno').textContent = ''; });
+feedback.addEventListener('submit', async evento => {
+  evento.preventDefault();
+  if (enviar.disabled || !feedback.reportValidity()) return;
+  const dados = new FormData(feedback);
+  const item = {
+    nome: dados.get('nome').trim(), local: dados.get('local'),
+    mensagem: dados.get('mensagem').trim(), atendeu: dados.get('atendeu'),
+    autorizacao: dados.has('autorizacao')
+  };
+  campos.forEach((campo, i) => item[campo] = Number(dados.get(criterios[i])));
+  const status = $('retorno');
+  const conteudo = JSON.stringify(item);
+  const controles = feedback.querySelectorAll('input, textarea, select, button');
+  controles.forEach(c => c.disabled = true);
+  status.textContent = 'Salvando…';
+  try {
+    if (conteudo !== ultimoEnvio) {
+      ultimoId = crypto.randomUUID();
+      ultimoEnvio = conteudo;
+    }
+    item.id = ultimoId;
+    if (teste) {
+      const itens = lerTestes().filter(i => i.id !== item.id);
+      itens.unshift({...item, criado_em:new Date().toISOString()});
+      localStorage.setItem(armazenamento, JSON.stringify(itens));
+    } else {
+      try {
+        await api('avaliacoes', item);
+      } catch (erro) {
+        // Uma resposta perdida não deve duplicar a avaliação na tentativa seguinte.
+        const existentes = await api('avaliacoes?select=id&id=eq.' + item.id);
+        if (!existentes.length) throw erro;
+      }
+    }
+    ultimoEnvio = '';
+    feedback.reset();
+    feedback.querySelectorAll('.stars').forEach(grupo => pintar(grupo, 0));
+    status.textContent = teste ? 'Avaliação de teste salva neste navegador.' : 'Obrigado! Sua avaliação foi publicada.';
+    await atualizar();
+    $('titulo-opinioes').focus({preventScroll:true});
+    status.scrollIntoView({block:'start'});
+  } catch {
+    status.textContent = teste ? 'Não foi possível salvar. Abra com o Live Server e permita o armazenamento local.'
+      : 'Não foi possível confirmar a publicação. Suas respostas foram mantidas. Confira a conexão e tente novamente.';
+  } finally {
+    controles.forEach(c => c.disabled = false);
   }
 });
+
+$('mais-avaliacoes').addEventListener('click', () => { limite += 6; atualizar(); });
+$('atualizar').addEventListener('click', atualizar);
+atualizar();
+if (teste) {
+  window.addEventListener('storage', e => { if (e.key === armazenamento) atualizar(); });
+} else {
+  setInterval(() => {
+    const area = $('opinioes').getBoundingClientRect();
+    if (!document.hidden && !buscando && area.top < innerHeight && area.bottom > 0
+      && !$('lista-avaliacoes').contains(document.activeElement)) atualizar();
+  }, 30000);
+}
+})();

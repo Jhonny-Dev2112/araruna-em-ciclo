@@ -1,0 +1,21 @@
+ARARUNA EM CICLO | Avaliações públicas
+
+PARA VER AGORA
+Extraia o ZIP. Abra araruna-em-ciclo/index.html e toque em Avaliar site.
+Use dados fictícios. No computador, teste pelo VS Code com Live Server se o navegador bloquear o armazenamento em arquivos locais. Recarregue a página para conferir o cartão salvo. A prévia usa somente o navegador atual. Esses testes nunca são enviados ao banco.
+
+PARA ATIVAR NO GITHUB PAGES
+1. Entre em https://supabase.com/dashboard e crie um projeto para o Araruna em Ciclo. Confira o plano e os limites antes de confirmar.
+2. No SQL Editor do projeto novo, abra uma consulta, cole o conteúdo completo de avaliacoes.sql e clique em Run uma vez. Use um projeto novo ou confirme antes que não existem tabelas com esses nomes. A API de dados deve estar habilitada para o esquema public.
+3. Em Connect ou nas configurações de API, copie a Project URL e a Publishable key (começa por sb_publishable_). Cole nos dois campos de config.js, dentro das aspas. Não copie senha, chave secreta, service_role nem chave de conexão do banco.
+4. Teste primeiro com o Live Server. Com as duas configurações preenchidas, o formulário usa o banco real, inclusive durante o teste local. Use um apelido de teste e escolha Prefiro não informar. Confira se a avaliação aparece em outra janela anônima. No Table Editor, tabela avaliacoes, remova o teste ou defina visivel como false.
+5. Copie o conteúdo de araruna-em-ciclo para a raiz do seu repositório, mantendo a pasta .git. Se já estiver usando a mesma versão enviada, os arquivos alterados são index.html, style.css, avaliacao.js, README.md e o novo config.js. A pasta ativacao não precisa ir para o GitHub.
+6. No GitHub Desktop, faça Commit to main e Push origin. Depois da publicação, abra o site no celular e repita o teste. Se a configuração estiver vazia ou inválida, o site público não aceita avaliações locais como se fossem públicas.
+
+COMO FUNCIONA
+O mural mostra primeiro as seis avaliações mais recentes. A nota de cada cartão é a média de três notas. A média geral abrange as avaliações visíveis. O novo cartão aparece após o envio. Outros visitantes podem usar Atualizar ou aguardar a verificação a cada 30 segundos enquanto o mural estiver na tela.
+A consulta de coleta continua independente da conexão com o banco.
+
+CUIDADOS NA DIVULGAÇÃO
+As avaliações são públicas e entram no mural sem revisão prévia. Qualquer visitante pode ler os dados publicados e enviar avaliações sem cadastro. Não há verificação de identidade nem garantia de voto único. Nome e comentário são opcionais. O bairro pode ser omitido. O formulário público exige autorização para publicação e uso acadêmico.
+No Table Editor, mude visivel para false para ocultar um comentário. Para apagar os dados, exclua a linha correspondente no painel. O visitante não tem permissão para alterar ou excluir registros. Acompanhe o mural e o consumo do serviço. Antes de uma divulgação ampla, considere proteção contra spam e um canal para pedidos de remoção.

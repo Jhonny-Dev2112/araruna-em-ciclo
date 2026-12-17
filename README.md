@@ -20,7 +20,7 @@ A tabela informa os dias da semana, mas não traz horários nem mudanças em fer
 
 ## 💬 Quer deixar uma sugestão?
 
-Toque em **Avaliar site** e conte como foi a consulta. Se teve dificuldade para encontrar seu bairro, diga qual nome você pesquisou. Isso me ajuda a melhorar a busca.
+Toque em **Avaliar site**, dê suas notas e conte se a consulta atendeu você. Se preferir, deixe o nome em branco e escolha “Prefiro não informar” no campo de bairro. As avaliações publicadas podem ser lidas por qualquer pessoa.
 
 ---
 

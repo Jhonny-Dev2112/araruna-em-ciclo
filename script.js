@@ -151,12 +151,37 @@ function table(entries) {
   wrapper.append(table);
   return wrapper;
 }
-function render() {
-  const q = normalize(search.value);
-  const entries = locais.filter(entry => {
-    const searchable = normalize(`${entry.nome} ${entry.raw} ${entry.raw === 'Foça Transbordo' ? 'Fossa Transbordo' : ''} ${entry.tipo}`);
-    return q.split(' ').every(word => searchable.includes(word)) && (day === -1 || entry.dias.includes(day));
+// Aceita a grafia da tabela, o nome completo e formas usadas pelos moradores.
+const abreviacoes = new Map(Object.entries({
+  jd: 'jardim', jdm: 'jardim', jard: 'jardim', pq: 'parque', pque: 'parque',
+  conj: 'conjunto', dist: 'distrito', assoc: 'associacao', fab: 'fabrica'
+}));
+const alternativas = {
+  'Lirial': 'São Luís Lirial de São Luís',
+  'Primavera': 'Jardim Vilage',
+  'Foça Transbordo': 'Fossa Transbordo'
+};
+function termosBusca(texto) {
+  return normalize(texto)
+    .replace(/\bs (?=lui|ger|vic)/g, 'sao ')
+    .split(' ').map(t => abreviacoes.get(t) || t).join(' ');
+}
+const indice = new Map(locais.map(local => {
+  const nomes = [local.nome, local.raw, alternativas[local.raw] || '', local.tipo];
+  const chaves = nomes.flatMap(nome => {
+    const t = termosBusca(nome);
+    return [normalize(nome), t, t.replace(/ /g, '')];
   });
+  return [local, chaves.join(' ')];
+}));
+
+function render() {
+  const q = termosBusca(search.value);
+  const palavras = q.split(' ');
+  const entries = locais.filter(entry =>
+    (day === -1 || entry.dias.includes(day)) &&
+    palavras.every(p => indice.get(entry).includes(p))
+  );
   clear.hidden = !search.value;
   $('result-count').textContent = `${entries.length} ${entries.length === 1 ? 'local encontrado' : 'locais encontrados'}${day >= 0 ? ' • ' + dias[day] : ''}`;
   results.replaceChildren();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#173e32"><meta name="description" content="Consulte os dias de coleta seletiva em Araruna, Paraná. Projeto acadêmico de inclusão digital.">
-<title>Araruna em Ciclo — Consulte a coleta seletiva</title><link rel="stylesheet" href="style.css?v=3"><script src="script.js" defer></script>
+<title>Araruna em Ciclo — Consulte a coleta seletiva</title><link rel="stylesheet" href="style.css?v=3"><script src="script.js?v=4" defer></script>
 </head>
 <body id="inicio">
 <a class="skip" href="#search">Pular para a busca</a>
@@ -38,7 +38,7 @@
         <path d="M0 371L680 357" stroke="white" stroke-width="4" stroke-dasharray="48 30"/>
         <ellipse cx="337" cy="341" rx="256" ry="16" fill="#153f38" opacity=".65"/>
       </svg>
-      <img src="assets/caminhao.png" alt="">
+      <img src="assets/caminhao.webp" alt="" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -89,6 +89,8 @@
   <div>
     <p id="modo-avaliacao" hidden></p>
     <form id="feedback" autocomplete="off" method="post" hidden>
+      <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"
+             style="position:absolute;left:-10000px;width:1px;height:1px;padding:0;border:0">
       <div class="person">
         <label>Primeiro nome (opcional)
           <input name="nome" maxlength="35" placeholder="Nome ou apelido">
@@ -102,7 +104,7 @@
       <p class="note">Dê de 1 a 5 estrelas para cada item. Uma estrela significa “muito ruim” e cinco, “excelente”.</p>
       <div id="criterios"></div>
       <label>Diga o que você achou do site.
-        <textarea name="mensagem" maxlength="600" rows="3" placeholder="Escreva aqui, se quiser. Evite incluir telefone ou endereço."></textarea>
+        <textarea name="mensagem" maxlength="600" rows="3" placeholder="Escreva aqui, se quiser. Não inclua links, telefone ou endereço."></textarea>
       </label>
       <fieldset id="atendeu">
         <legend>Ele te atendeu?</legend>
@@ -129,7 +131,7 @@
 </section>
 </main>
 <script src="config.js" defer></script>
-<script src="avaliacao.js?v=3" defer></script>
+<script src="avaliacao.js?v=4" defer></script>
 <footer class="wrap" id="sobre">
   <h2>Sobre o projeto</h2>
   <p>Araruna em Ciclo é um projeto independente de Jhonatan Fernandes Santana, do curso de Análise e Desenvolvimento de Sistemas da UNINTER. A proposta é facilitar o acesso dos moradores aos dias de coleta e reduzir o acúmulo de resíduos nas ruas.</p>

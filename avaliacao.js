@@ -89,7 +89,14 @@ async function api(caminho, registro) {
       body: registro ? JSON.stringify(registro) : undefined,
       cache:'no-store', signal:controle.signal
     });
-    if (!resposta.ok) throw new Error('Resposta ' + resposta.status);
+    if (!resposta.ok) {
+      const erro = new Error('Resposta ' + resposta.status);
+      if (registro && resposta.status < 500) {
+        const corpo = await resposta.json().catch(() => ({}));
+        erro.motivo = corpo.message;
+      }
+      throw erro;
+    }
     if (!registro) return await resposta.json();
   } finally {
     clearTimeout(prazo);
@@ -191,6 +198,29 @@ async function atualizar() {
   }
 }
 
+// O intervalo local evita repetições acidentais, inclusive após recarregar a página.
+const chaveEnvio = 'araruna.ultimoEnvio.' + servidor;
+let ultimoSucesso = 0;
+function espera() {
+  let t = ultimoSucesso;
+  try { t = Math.max(t, Number(localStorage.getItem(chaveEnvio)) || 0); } catch {}
+  const decorrido = Date.now() - t;
+  return decorrido >= 0 ? Math.max(0, Math.ceil((60000 - decorrido) / 1000)) : 0;
+}
+const mensagens = new Map([
+  ['mural_limite', 'Muitas avaliações nesta rede. Aguarde até 10 minutos e tente de novo.'],
+  ['mural_repetido', 'Essa avaliação já foi registrada recentemente.'],
+  ['mural_link', 'Retire os links do nome ou do comentário e tente de novo.']
+]);
+function validarAvaliacao(dados, item) {
+  if (dados.get('website')) return 'Não foi possível validar o formulário. Recarregue a página.';
+  if (/(?:https?:\/\/|www\.|wa\.me\/|t\.me\/)/i.test(item.nome + ' ' + item.mensagem)) {
+    return mensagens.get('mural_link');
+  }
+  const segundos = teste ? 0 : espera();
+  return segundos ? 'Aguarde ' + segundos + ' s antes de enviar outra avaliação.' : '';
+}
+
 feedback.addEventListener('input', () => { $('retorno').textContent = ''; });
 feedback.addEventListener('submit', async evento => {
   evento.preventDefault();
@@ -203,6 +233,11 @@ feedback.addEventListener('submit', async evento => {
   };
   campos.forEach((campo, i) => item[campo] = Number(dados.get(criterios[i])));
   const status = $('retorno');
+  const problema = validarAvaliacao(dados, item);
+  if (problema) {
+    status.textContent = problema;
+    return;
+  }
   const conteudo = JSON.stringify(item);
   const controles = feedback.querySelectorAll('input, textarea, select, button');
   controles.forEach(c => c.disabled = true);
@@ -221,10 +256,18 @@ feedback.addEventListener('submit', async evento => {
       try {
         await api('avaliacoes', item);
       } catch (erro) {
+        if (mensagens.has(erro.motivo)) {
+          status.textContent = mensagens.get(erro.motivo);
+          return;
+        }
         // Uma resposta perdida não deve duplicar a avaliação na tentativa seguinte.
         const existentes = await api('avaliacoes?select=id&id=eq.' + item.id);
         if (!existentes.length) throw erro;
       }
+    }
+    if (!teste) {
+      ultimoSucesso = Date.now();
+      try { localStorage.setItem(chaveEnvio, String(ultimoSucesso)); } catch {}
     }
     ultimoEnvio = '';
     feedback.reset();
